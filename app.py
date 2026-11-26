@@ -100,12 +100,167 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+st.markdown("""
+<style>
+    /* V3 LANDING PAGE */
 
-st.title("Tennis Matchup Analysis")
+    .landing-heading {
+        text-align: center;
+        margin-top: 40px;
+        margin-bottom: 30px;
+    }
 
-st.write(
-    "Compare historical serving and returning performance, "
-    "tour benchmarks, and recent match form across all court surfaces."
+    .landing-heading h1 {
+        color: #142D50;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .landing-heading p {
+        color: #53657C;
+        font-size: 17px;
+        margin-top: 0;
+    }
+
+    /* LANDING PAGE NAVIGATION BUTTONS */
+
+    .st-key-landing_2025 button,
+    .st-key-landing_2026 button,
+    .st-key-landing_comparison button {
+        background: linear-gradient(135deg, #102747, #234D78);
+        color: #FFFFFF;
+        border: 1px solid #365C85;
+        border-radius: 12px;
+        min-height: 90px;
+        font-size: 19px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .st-key-landing_2025 button:hover,
+    .st-key-landing_2026 button:hover,
+    .st-key-landing_comparison button:hover {
+        background: linear-gradient(135deg, #183B65, #326A9E);
+        color: #FFFFFF;
+        border-color: #5089BF;
+    }
+</style>
+""", unsafe_allow_html=True)
+SEASON_OPTIONS = [2025, 2026]
+
+COMPARISON_OPTIONS = [
+    (2025, 2026),
+]
+if "selected_view" not in st.session_state:
+    st.session_state.selected_view = None
+if st.session_state.selected_view is None:
+    st.markdown("""
+        <div class="landing-heading">
+            <h1>Choose Your Analysis</h1>
+            <p>Select a season matchup or compare player performance across seasons.</p>
+        </div>
+    """, unsafe_allow_html=True)
+    col1, col2 = st.columns(2)
+
+    with col1:
+        if st.button("🎾 2025 Matchup", key="landing_2025", use_container_width=True):
+            st.session_state.selected_view = "2025 Matchup"
+            st.rerun()
+
+    with col2:
+        if st.button("🎾 2026 Matchup", key="landing_2026", use_container_width=True):
+            st.session_state.selected_view = "2026 Matchup"
+            st.rerun()
+    if st.button(
+        "📊 2025 vs. 2026 Comparison",
+        key="landing_comparison",
+        use_container_width=True,
+    ):
+        st.session_state.selected_view = "2025 vs. 2026 Comparison"
+        st.rerun()
+analysis_mode = st.session_state.selected_view
+
+if analysis_mode is None:
+    st.stop()
+
+if analysis_mode == "2025 vs. 2026 Comparison":
+    from comparison_view import show_comparison_page
+
+    if st.button("← Back to Home"):
+        st.session_state.selected_view = None
+        st.rerun()
+
+    show_comparison_page(2025, 2026)
+
+    st.stop()
+
+if analysis_mode == "2025 Matchup":
+    selected_season = 2025
+else:
+    selected_season = 2026
+if st.button("← Back to Home"):
+    st.session_state.selected_view = None
+    st.rerun()
+st.html(
+    f"""
+    <div style="
+        background: linear-gradient(135deg, #102747, #234D78);
+        border-radius: 14px;
+        padding: 28px 34px;
+        margin: 8px 0 8px;
+    ">
+        <div style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        ">
+            <span style="
+                color: #BFD7F0;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+            ">
+                TENNIS ANALYTICS · MATCHUP INTELLIGENCE
+            </span>
+
+            <span style="
+                color: #FFFFFF;
+                background: rgba(255, 255, 255, 0.12);
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 20px;
+                padding: 6px 14px;
+                font-size: 13px;
+                font-weight: 600;
+            ">
+                {selected_season} SEASON
+            </span>
+        </div>
+
+        <h1 style="
+            color: #FFFFFF;
+            font-family: Arial, sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 16px 0 10px;
+        ">
+            Tennis Matchup Analysis
+        </h1>
+
+        <p style="
+            color: #D8E6F5;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+        ">
+            Compare historical serving and returning performance,
+            tour benchmarks, and recent match form across all court surfaces.
+        </p>
+    </div>
+    """
 )
 
 DATA_DIR = Path("data")
@@ -114,18 +269,17 @@ TOURS = ["WTA", "ATP", "CHALLENGER"]
 
 # Load existing benchmarks
 @st.cache_data
-def load_benchmarks():
-    return pd.read_csv(DATA_DIR / "benchmarks_2026.csv")
-
+def load_benchmarks(season):
+    return pd.read_csv(DATA_DIR / f"benchmarks_{season}.csv")
 
 # Build searchable player directory
 @st.cache_data
-def load_players():
+def load_players(season):
     records = []
 
     for tour in TOURS:
         file_path = (
-            DATA_DIR / f"{tour.lower()}_2026_serving_overall.csv"
+            DATA_DIR / f"{tour.lower()}_{season}_serving_overall.csv"
         )
 
         if not file_path.exists():
@@ -136,9 +290,32 @@ def load_players():
         for player in df["Player"].dropna().unique():
             records.append({
                 "Player": str(player).strip(),
-                "Tour": tour
+                "Tour": tour,
+                "Rk": df.loc[df["Player"] == player, "Rk"].iloc[0]
             })
 
+    # Include 2025 players with grass-court data but no Overall record
+    if season == 2025:
+        existing = {(record["Tour"], record["Player"]) for record in records}
+
+        for tour in ["ATP", "Challenger"]:
+            grass_path = DATA_DIR / f"{tour.lower()}_{season}_serving_grass.csv"
+
+            if not grass_path.exists():
+                continue
+
+            grass = pd.read_csv(grass_path)
+
+            for _, row in grass.dropna(subset=["Player"]).iterrows():
+                player = str(row["Player"]).strip()
+
+                if (tour, player) not in existing:
+                    records.append({
+                        "Player": player,
+                        "Tour": tour,
+                        "Rk": "100+" if tour == "ATP" else row.get("Rk")
+                    })
+                    existing.add((tour, player))
     players = pd.DataFrame(records).drop_duplicates()
 
     # Preserve tour identity when a player appears in
@@ -149,9 +326,8 @@ def load_players():
 
     return players.sort_values("Label").reset_index(drop=True)
 
-
-benchmarks = load_benchmarks()
-players = load_players()
+benchmarks = load_benchmarks(selected_season)
+players = load_players(selected_season)
 
 UNLISTED_WOMEN = "Women's Player — Not Listed"
 UNLISTED_MEN = "Men's Player — Not Listed"
@@ -163,12 +339,12 @@ player_options = [
 
 
 @st.cache_data
-def load_player_stats(tour, surface):
+def load_player_stats(tour, surface, season):
     serving_path = (
-        DATA_DIR / f"{tour.lower()}_2026_serving_{surface.lower()}.csv"
+        DATA_DIR / f"{tour.lower()}_{season}_serving_{surface.lower()}.csv"
     )
     returning_path = (
-        DATA_DIR / f"{tour.lower()}_2026_returning_{surface.lower()}.csv"
+        DATA_DIR / f"{tour.lower()}_{season}_returning_{surface.lower()}.csv"
     )
 
     serving = pd.read_csv(serving_path)
@@ -192,7 +368,9 @@ def identify_player(selection):
 
 
 # Player selection
-col1, col2 = st.columns(2)
+selection_panel = st.container(border=True)
+selection_panel.markdown("**SELECT YOUR PLAYERS**")
+col1, col2 = selection_panel.columns(2)
 
 with col1:
     player_a = st.selectbox(
@@ -221,7 +399,6 @@ with col2:
 
     if tour_b:
         st.caption(f"Tour: {tour_b}")
-
 
 # Display benchmarks for each selected player
 def show_benchmarks(tour, surface, heading):
@@ -270,7 +447,7 @@ def show_benchmarks(tour, surface, heading):
     )
 
 def show_player_stats(selection, tour, surface):
-    st.subheader(f"{selection} — 2026 {surface} Statistics")
+    st.subheader(f"{selection} — {selected_season} {surface} Statistics")
 
     if selection in [UNLISTED_WOMEN, UNLISTED_MEN]:
         st.info(
@@ -279,7 +456,7 @@ def show_player_stats(selection, tour, surface):
         )
         return
 
-    serving, returning = load_player_stats(tour, surface)
+    serving, returning = load_player_stats(tour, surface, selected_season)
 
     player_name = players.loc[
         players["Label"] == selection, "Player"
@@ -361,7 +538,7 @@ def get_player_values(selection, tour, surface):
     if not selection or selection in [UNLISTED_WOMEN, UNLISTED_MEN]:
         return values
 
-    serving, returning = load_player_stats(tour, surface)
+    serving, returning = load_player_stats(tour, surface, selected_season)
 
     player_name = players.loc[
         players["Label"] == selection, "Player"
@@ -396,7 +573,11 @@ def get_player_values(selection, tour, surface):
     return values
 
 def get_first_serve_benchmark(tour, surface):
-    serving, _ = load_player_stats(tour, surface)
+    serving, _ = load_player_stats(tour, surface, selected_season)
+
+    if tour.lower() != "challenger":
+        ranks = pd.to_numeric(serving["Rk"], errors="coerce")
+        serving = serving.loc[ranks.between(1, 100)]
 
     values = pd.to_numeric(
         serving["1stIn"].astype(str)
@@ -406,7 +587,6 @@ def get_first_serve_benchmark(tour, surface):
     )
 
     return values.mean() if values.notna().any() else None
-
 def format_stat(value, metric):
     if value is None or pd.isna(value):
         return "—"
@@ -532,7 +712,7 @@ def show_first_serve_comparison(surface):
     rows = []
 
     season_row = {
-        "Metric": "2026 Average",
+        "Metric": f"{selected_season} Average",
         player_a: format_stat(values_a["First Serve In%"], "First Serve In%"),
         "Tour Average": format_stat(benchmark_a, "First Serve In%"),
         player_b: format_stat(values_b["First Serve In%"], "First Serve In%"),
@@ -680,10 +860,10 @@ def get_court_background(surface):
 def show_surface_comparison(surface):
     if surface == "Overall":
         st.markdown(
-            """
+            f"""
             <div class="overall-heading">
                 <h2>Overall Performance</h2>
-                <p>2026 Season | All Court Surfaces</p>
+                <p>{selected_season} Season | All Court Surfaces</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -895,13 +1075,13 @@ def show_surface_comparison(surface):
                         {court_titles[surface]}
                     </h2>
                     <p style="color: white; margin-top: 8px;">
-                        2026 Season
+                        {selected_season} Season
                     </p>
                     <p style="color: white; font-size: 12px; line-height: 1.6; margin-top: 14px;">
                         {player_count_text}
                     </p>
                 </div>
-                """,
+                f""",
                 unsafe_allow_html=True,
             )
 
@@ -919,17 +1099,80 @@ def show_surface_comparison(surface):
 if player_a and player_b:
     st.divider()
 
-    show_recent_form_inputs()
+    with st.expander("Enter / Update Recent Match Data", expanded=False):
+        show_recent_form_inputs()
 
     st.divider()
-    st.header(f"{player_a} vs {player_b}")
+    from html import escape
 
-    
+    def matchup_label(player):
+        record = players.loc[players["Label"] == player].iloc[0]
+        name = escape(str(record["Player"]))
+
+        if record["Tour"] == "Challenger" or pd.isna(record["Rk"]):
+            detail = "Challenger"
+        else:
+            rank = str(record["Rk"]).removesuffix(".0")
+            detail = f"{record['Tour']} · Rank {rank}"
+
+        return name, escape(detail)
+
+    name_a, detail_a = matchup_label(player_a)
+    name_b, detail_b = matchup_label(player_b)
+
+    st.html(f"""
+        <div style="display: grid; grid-template-columns: 1fr 55px 1fr;
+                    align-items: center; gap: 12px; padding: 0 0 5px;">
+
+            <div style="text-align: center;">
+                <div style="font-size: 28px; font-weight: 700; color: #172f50;">
+                    {name_a}
+                </div>
+                <div style="font-size: 14px; color: #64748b; margin-top: 5px;">
+                    {detail_a}
+                </div>
+            </div>
+
+            <div style="text-align: center; font-weight: 700; color: #64748b;">
+                VS
+            </div>
+
+            <div style="text-align: center;">
+                <div style="font-size: 28px; font-weight: 700; color: #172f50;">
+                    {name_b}
+                </div>
+                <div style="font-size: 14px; color: #64748b; margin-top: 5px;">
+                    {detail_b}
+                </div>
+            </div>
+
+        </div>
+    """)
     # Overall Performance — full-width
     show_surface_comparison("Overall")
 
     # Surface Comparison — three side-by-side columns
-    st.subheader("Surface Comparison")
+    st.markdown(
+        """
+        <div style="
+            background: #E8EEF7;
+            border-left: 5px solid #234D78;
+            border-radius: 8px;
+            padding: 13px 20px;
+            margin: 18px 0 22px;
+        ">
+            <h2 style="
+                color: #142D50;
+                font-size: 26px;
+                font-weight: 700;
+                margin: 0;
+            ">
+                Surface Comparison
+            </h2>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     hard_col, clay_col, grass_col = st.columns(3, gap="small")
 
