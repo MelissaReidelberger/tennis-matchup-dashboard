@@ -1,0 +1,89 @@
+Rk,Player,M,RPW,RPW-InP,vAce%,vDF%,v1st%,v2nd%,Brk%,Pts/RG,PtsW/RG,MdOppRk,MnOppRk,Tour,Season,Surface,Stat Type
+1,Alexander Zverev,25,41.5,41.3,3.1,2.4,35.0,52.3,29.3,6.8,2.8,40.0,52.9,ATP,2025,Clay,Returning
+2,Jannik Sinner,13,44.6,44.5,3.8,3.1,38.0,56.2,36.8,7.0,3.1,18.0,45.5,ATP,2025,Clay,Returning
+3,Carlos Alcaraz,23,44.9,44.4,2.7,3.1,38.7,55.3,37.0,6.9,3.1,16.0,48.7,ATP,2025,Clay,Returning
+4,Ben Shelton,12,34.6,33.8,4.3,3.3,29.9,44.1,17.7,6.1,2.1,47.0,83.3,ATP,2025,Clay,Returning
+5,Daniil Medvedev,10,42.3,42.3,2.6,1.9,37.6,50.8,32.0,6.7,2.8,32.0,47.6,ATP,2025,Clay,Returning
+6,Flavio Cobolli,19,44.3,43.6,3.0,3.5,38.9,53.4,36.0,6.8,3.0,57.0,75.6,ATP,2025,Clay,Returning
+7,Arthur Fils,14,40.4,39.4,5.1,5.0,32.7,53.7,25.5,6.8,2.8,35.0,39.7,ATP,2025,Clay,Returning
+8,Frances Tiafoe,18,38.9,39.6,7.7,3.9,29.8,51.9,24.3,6.7,2.6,52.0,80.9,ATP,2025,Clay,Returning
+9,Alex De Minaur,15,42.1,41.0,3.6,4.4,34.5,54.1,34.3,6.2,2.6,30.0,40.2,ATP,2025,Clay,Returning
+10,Taylor Fritz,7,32.9,32.8,6.2,3.3,22.4,48.3,14.6,6.3,2.1,50.0,50.9,ATP,2025,Clay,Returning
+12,Novak Djokovic,12,39.9,41.4,6.5,1.9,31.6,53.2,24.8,6.5,2.6,58.5,64.9,ATP,2025,Clay,Returning
+13,Tommy Paul,16,38.9,38.8,3.5,2.5,31.9,51.2,27.9,6.4,2.5,28.0,83.7,ATP,2025,Clay,Returning
+14,Felix Auger Aliassime,8,38.3,37.7,3.5,3.0,31.4,50.6,21.9,6.9,2.6,53.0,58.9,ATP,2025,Clay,Returning
+15,Jiri Lehecka,10,39.8,40.3,3.8,1.8,35.6,48.3,30.4,6.3,2.5,34.0,56.8,ATP,2025,Clay,Returning
+16,Jakub Mensik,10,36.9,37.4,7.6,3.6,31.8,45.4,21.6,6.5,2.4,68.0,85.4,ATP,2025,Clay,Returning
+17,Alejandro Davidovich Fokina,15,42.5,43.0,6.1,3.8,35.6,53.9,34.3,6.5,2.8,34.0,94.1,ATP,2025,Clay,Returning
+18,Casper Ruud,19,39.4,39.5,5.1,3.2,31.8,52.5,26.8,6.7,2.6,41.0,64.5,ATP,2025,Clay,Returning
+19,Brandon Nakashima,12,38.4,37.8,5.2,4.1,29.5,54.9,23.2,6.5,2.5,49.0,62.3,ATP,2025,Clay,Returning
+20,Francisco Cerundolo,32,41.8,41.8,3.9,2.8,35.4,53.2,31.7,6.7,2.8,57.0,64.5,ATP,2025,Clay,Returning
+21,Luciano Darderi,29,38.3,38.7,5.9,3.1,31.4,49.6,24.1,6.5,2.5,52.0,79.4,ATP,2025,Clay,Returning
+22,Learner Tien,7,32.1,31.5,6.1,3.7,22.1,48.2,13.6,6.3,2.0,37.0,42.1,ATP,2025,Clay,Returning
+23,Andrey Rublev,14,40.1,40.7,7.2,3.9,33.5,51.0,26.7,6.6,2.6,44.5,75.4,ATP,2025,Clay,Returning
+24,Karen Khachanov,15,40.8,41.6,5.6,2.7,30.8,56.0,28.6,6.5,2.6,62.0,62.9,ATP,2025,Clay,Returning
+25,Lorenzo Musetti,23,41.6,40.6,2.4,3.2,34.7,52.9,30.1,6.6,2.7,23.0,40.9,ATP,2025,Clay,Returning
+26,Alexander Bublik,21,36.6,36.6,7.0,4.0,29.6,49.4,22.4,6.3,2.3,74.0,67.2,ATP,2025,Clay,Returning
+27,Valentin Vacherot,5,42.5,42.2,4.4,3.9,36.0,52.9,32.1,6.5,2.8,49.0,55.6,ATP,2025,Clay,Returning
+29,Tomas Martin Etcheverry,20,36.2,36.3,5.6,3.1,28.8,47.4,18.2,6.5,2.3,62.5,62.5,ATP,2025,Clay,Returning
+30,Hubert Hurkacz,11,34.1,35.0,8.1,2.9,24.4,49.8,18.3,6.3,2.2,49.0,52.5,ATP,2025,Clay,Returning
+31,Alejandro Tabilo,9,35.7,36.8,8.1,3.0,27.7,48.1,21.7,6.1,2.2,113.0,133.8,ATP,2025,Clay,Returning
+32,Ignacio Buse,9,36.2,37.0,6.3,2.3,28.4,49.4,13.9,6.6,2.4,103.0,109.7,ATP,2025,Clay,Returning
+35,Alex Michelsen,7,36.1,35.9,4.4,2.7,30.1,45.8,20.7,6.4,2.3,69.0,74.1,ATP,2025,Clay,Returning
+36,Stefanos Tsitsipas,12,38.9,39.6,5.3,2.3,32.2,50.9,24.6,6.6,2.6,38.5,50.3,ATP,2025,Clay,Returning
+37,Jan Lennard Struff,10,35.3,35.4,9.7,5.1,25.0,51.0,15.7,6.6,2.3,104.0,123.3,ATP,2025,Clay,Returning
+38,Matteo Arnaldi,13,36.4,35.7,3.8,3.2,30.6,45.3,21.0,6.3,2.3,27.0,48.3,ATP,2025,Clay,Returning
+39,Ugo Humbert,7,37.6,36.7,5.3,4.6,31.2,48.2,19.0,7.0,2.6,58.0,60.1,ATP,2025,Clay,Returning
+40,Botic Van De Zandschulp,11,37.5,38.0,5.4,2.5,30.7,50.2,21.2,6.6,2.5,97.0,133.3,ATP,2025,Clay,Returning
+41,Nuno Borges,18,37.8,38.4,6.2,2.7,30.7,49.0,21.9,6.9,2.6,92.0,84.1,ATP,2025,Clay,Returning
+43,Matteo Berrettini,7,36.1,35.0,5.0,4.3,29.4,49.0,18.1,6.4,2.3,16.0,29.0,ATP,2025,Clay,Returning
+44,Zizou Bergs,6,35.0,35.2,7.5,3.7,30.7,42.7,19.4,6.3,2.2,78.0,158.8,ATP,2025,Clay,Returning
+45,Quentin Halys,7,32.0,32.0,6.0,2.9,24.5,47.4,13.0,6.0,1.9,46.0,39.7,ATP,2025,Clay,Returning
+46,Joao Fonseca,12,37.9,38.6,6.0,2.7,31.5,47.8,24.8,6.7,2.5,53.5,64.4,ATP,2025,Clay,Returning
+48,Mariano Navone,23,42.2,41.3,2.8,3.5,36.1,53.3,32.4,6.6,2.8,53.0,70.1,ATP,2025,Clay,Returning
+49,Tallon Griekspoor,18,35.8,35.5,6.6,4.1,28.9,47.0,18.7,6.4,2.3,63.0,66.2,ATP,2025,Clay,Returning
+50,Denis Shapovalov,7,36.5,35.9,2.0,2.1,31.6,45.5,22.4,6.6,2.4,64.0,145.7,ATP,2025,Clay,Returning
+51,Thiago Agustin Tirante,3,37.1,38.7,9.7,3.5,28.1,54.5,18.4,6.8,2.5,69.0,72.7,ATP,2025,Clay,Returning
+52,Sebastian Baez,25,42.8,42.3,3.4,3.4,37.3,51.6,32.6,6.6,2.8,69.0,83.1,ATP,2025,Clay,Returning
+53,Cameron Norrie,14,39.6,40.3,8.7,4.7,32.2,52.0,27.2,6.5,2.6,27.0,62.4,ATP,2025,Clay,Returning
+54,Juan Manuel Cerundolo,15,38.6,38.1,5.8,4.3,30.3,51.5,24.1,6.5,2.5,68.0,68.8,ATP,2025,Clay,Returning
+55,Raphael Collignon,5,39.9,41.1,6.9,2.9,30.6,54.8,27.3,6.9,2.7,55.0,61.0,ATP,2025,Clay,Returning
+57,Jaime Faria,11,34.3,33.6,5.8,4.0,26.4,46.1,16.5,6.6,2.3,130.0,122.7,ATP,2025,Clay,Returning
+58,Arthur Rinderknech,13,32.5,33.2,6.4,2.1,27.0,42.1,13.9,6.3,2.1,80.0,147.8,ATP,2025,Clay,Returning
+59,Rinky Hijikata,4,33.2,34.1,10.4,4.0,26.5,44.3,13.3,6.2,2.1,98.0,99.0,ATP,2025,Clay,Returning
+60,Tomas Machac,7,37.8,38.6,6.7,3.0,29.5,50.0,24.1,6.1,2.3,52.0,47.9,ATP,2025,Clay,Returning
+61,Adrian Mannarino,2,40.8,40.7,4.6,3.3,37.3,48.0,28.0,6.1,2.5,78.5,78.5,ATP,2025,Clay,Returning
+62,Mattia Bellucci,6,35.1,34.5,5.3,3.7,30.7,44.3,17.1,6.2,2.2,56.0,71.7,ATP,2025,Clay,Returning
+63,Fabian Marozsan,13,37.3,37.7,6.8,3.4,30.7,47.5,21.8,6.5,2.4,39.0,80.0,ATP,2025,Clay,Returning
+64,Miomir Kecmanovic,8,36.7,37.8,8.1,3.2,30.2,47.2,18.1,7.0,2.6,44.0,43.6,ATP,2025,Clay,Returning
+65,Camilo Ugo Carabelli,25,38.7,38.9,4.9,2.7,32.3,50.7,23.2,6.6,2.5,97.0,103.4,ATP,2025,Clay,Returning
+66,Facundo Diaz Acosta,3,31.2,31.2,5.9,2.7,23.7,43.9,13.2,5.8,1.8,99.0,95.0,ATP,2025,Clay,Returning
+67,Yannick Hanfmann,9,37.0,38.3,8.6,3.3,29.6,48.7,19.8,6.6,2.4,43.0,70.8,ATP,2025,Clay,Returning
+68,Ethan Quinn,8,36.7,37.0,6.3,3.2,27.6,53.6,20.3,6.3,2.3,35.0,69.1,ATP,2025,Clay,Returning
+69,Vit Kopriva,13,39.4,39.7,6.0,3.5,31.6,51.6,26.7,6.4,2.5,66.0,99.5,ATP,2025,Clay,Returning
+70,Jaume Munar,14,40.3,39.9,3.0,2.7,34.0,49.9,29.7,6.3,2.5,50.5,56.6,ATP,2025,Clay,Returning
+71,Martin Landaluce,2,32.3,32.1,8.6,4.3,26.4,43.1,10.7,6.6,2.1,79.5,79.5,ATP,2025,Clay,Returning
+73,Daniel Altmaier,13,37.1,37.3,5.5,2.9,28.9,50.1,22.9,6.2,2.3,57.0,58.2,ATP,2025,Clay,Returning
+74,Roman Safiullin,3,28.2,29.9,9.7,1.8,20.5,42.0,10.8,6.1,1.7,76.0,56.0,ATP,2025,Clay,Returning
+75,Terence Atmane,4,35.8,36.1,6.0,3.0,29.6,45.3,21.7,5.8,2.1,147.5,228.3,ATP,2025,Clay,Returning
+76,James Duckworth,2,28.3,26.5,14.5,7.6,19.1,42.9,0.0,6.6,1.9,131.0,131.0,ATP,2025,Clay,Returning
+77,Pablo Carreno Busta,9,34.9,35.3,7.6,3.5,27.7,47.2,16.3,6.4,2.3,41.0,172.1,ATP,2025,Clay,Returning
+79,Roman Andres Burruchaga,7,41.3,40.0,2.7,3.9,35.0,51.4,31.4,6.5,2.7,120.0,115.4,ATP,2025,Clay,Returning
+80,Hamad Medjedovic,7,39.0,40.0,8.5,4.0,32.9,48.7,21.2,7.0,2.7,66.0,70.9,ATP,2025,Clay,Returning
+81,Titouan Droguet,3,41.5,41.2,3.8,3.3,37.0,51.8,38.7,5.9,2.5,79.0,86.0,ATP,2025,Clay,Returning
+82,Kamil Majchrzak,9,37.4,37.7,9.3,5.1,28.7,51.9,22.2,6.4,2.4,78.0,134.9,ATP,2025,Clay,Returning
+83,Aleksandar Kovacevic,7,36.0,36.1,8.3,4.5,27.2,50.5,20.7,6.4,2.3,139.0,184.4,ATP,2025,Clay,Returning
+84,Coleman Wong,1,25.4,25.8,1.6,0.0,23.8,28.6,0.0,6.3,1.6,373.0,373.0,ATP,2025,Clay,Returning
+85,Kyrian Jacquet,1,37.3,37.6,5.0,2.5,28.2,56.9,16.7,6.7,2.5,41.0,41.0,ATP,2025,Clay,Returning
+86,Nikoloz Basilashvili,4,36.5,38.3,9.0,2.6,28.2,48.3,21.9,6.6,2.4,129.5,136.0,ATP,2025,Clay,Returning
+87,Jacob Fearnley,12,40.7,41.0,5.8,3.6,34.7,49.2,31.3,6.7,2.7,42.5,58.0,ATP,2025,Clay,Returning
+88,Marco Trungelliti,1,20.8,26.3,26.4,1.9,14.6,41.7,0.0,5.3,1.1,74.0,74.0,ATP,2025,Clay,Returning
+89,Dino Prizmic,4,45.4,45.6,5.6,4.2,35.0,59.1,39.4,6.5,3.0,76.5,76.5,ATP,2025,Clay,Returning
+90,Damir Dzumhur,27,41.7,41.7,3.4,2.4,37.2,49.9,29.3,6.7,2.8,66.0,102.3,ATP,2025,Clay,Returning
+91,Benjamin Bonzi,4,37.3,35.9,7.2,6.3,25.4,53.1,21.4,5.9,2.2,68.5,72.0,ATP,2025,Clay,Returning
+92,Bu Yunchaokete,7,34.3,33.7,5.1,3.5,29.4,42.3,13.8,6.7,2.3,46.0,50.3,ATP,2025,Clay,Returning
+93,Jenson Brooksby,7,40.2,39.8,3.5,2.9,32.4,50.4,28.1,6.6,2.6,32.0,57.6,ATP,2025,Clay,Returning
+94,Marcos Giron,10,32.6,33.7,7.4,2.1,25.3,45.3,13.8,6.2,2.0,33.0,36.4,ATP,2025,Clay,Returning
+96,Adam Walton,4,35.6,36.4,9.0,3.8,29.6,45.9,20.3,6.2,2.2,128.0,138.3,ATP,2025,Clay,Returning
+97,Marin Cilic,4,29.4,29.8,6.6,2.2,29.7,28.9,0.0,6.5,1.9,48.0,46.0,ATP,2025,Clay,Returning
+98,Thiago Seyboth Wild,10,36.7,36.6,6.6,4.0,29.4,50.8,21.6,6.3,2.3,89.0,94.0,ATP,2025,Clay,Returning
